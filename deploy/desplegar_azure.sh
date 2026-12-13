@@ -7,7 +7,7 @@ RG=${RG:-rg-sigec-migracion}
 VM=${VM:-vm-sigec-app}
 echo "Desplegando SIGEC en $VM ($RG)..."
 az vm run-command invoke -g "$RG" -n "$VM" --command-id RunShellScript \
-  --scripts "cd /opt/sigec/app && sudo -u azureuser git pull --ff-only && sudo -u azureuser /opt/sigec/venv/bin/pip install -q -r requirements.txt && systemctl restart sigec && sleep 4 && curl -s http://localhost/health" \
+  --scripts "cd /opt/sigec/app && sudo -u azureuser git pull --ff-only && sudo -u azureuser /opt/sigec/venv/bin/pip install -q -r requirements.txt && sed \"s/__USER__/azureuser/\" deploy/sigec.service > /etc/systemd/system/sigec.service && systemctl daemon-reload && systemctl restart sigec && sleep 4 && curl -s http://localhost/health" \
   --query "value[0].message" -o tsv
 IP=$(az vm show -d -g "$RG" -n "$VM" --query publicIps -o tsv)
 echo "Aplicacion publicada en: http://$IP"
