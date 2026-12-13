@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="card">
+  <h2 style="margin-top:0;">Registrar nuevo caso</h2>
+  <form method="post">
+    <label>Radicado <input name="radicado" placeholder="630016000000-2026-00123"></label>
+    <label>Titulo <input name="titulo" placeholder="Hurto calificado - Armenia"></label>
+    <label>Estado
+      <select name="estado">
+        <option>Abierto</option><option>En investigacion</option>
+        <option>En juicio</option><option>Archivado</option>
+      </select>
+    </label>
+    <label>Fiscal asignado <input name="fiscal" placeholder="Fiscal 12 Seccional"></label>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <p style="margin-top:16px;"><button class="btn" type="submit">Guardar caso</button>
+       <a href="{{ url_for('index') }}" style="margin-left:10px;">Cancelar</a></p>
+  </form>
+</div>
+{% endblock %}

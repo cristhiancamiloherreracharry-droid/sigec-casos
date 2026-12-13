@@ -1,0 +1,13 @@
+[Unit]
+Description=SIGEC - Sistema de Gestion de Casos (gunicorn)
+After=network.target
+
+[Service]
+User=__USER__
+WorkingDirectory=/opt/sigec/app
+EnvironmentFile=/opt/sigec/.env
+ExecStart=/opt/sigec/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

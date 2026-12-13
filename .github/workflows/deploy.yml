@@ -1,0 +1,31 @@
+name: Desplegar SIGEC en Azure VM
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar codigo a la VM
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          source: "app.py,db.py,requirements.txt,templates"
+          target: /opt/sigec/app
+      - name: Instalar dependencias y reiniciar servicio
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            /opt/sigec/venv/bin/pip install -r /opt/sigec/app/requirements.txt
+            sudo systemctl restart sigec
+            sleep 3
+            curl -s http://localhost/health

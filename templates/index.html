@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 style="margin:0;">Casos registrados</h2>
+    <a class="btn" href="{{ url_for('nuevo') }}">+ Nuevo caso</a>
+  </div>
+  <p style="font-size:13px; color:#52606d;">
+    Base de datos: <span class="badge">{{ motor }}</span> &nbsp;
+    Servidor: <span class="badge">{{ host }}</span> &nbsp;
+    Total: <strong>{{ casos|length }}</strong>
+  </p>
+  <table>
+    <tr><th>#</th><th>Radicado</th><th>Titulo</th><th>Estado</th><th>Fiscal asignado</th><th>Creado</th></tr>
+    {% for c in casos %}
+    <tr><td>{{ c.id }}</td><td>{{ c.radicado }}</td><td>{{ c.titulo }}</td>
+        <td><span class="badge">{{ c.estado }}</span></td><td>{{ c.fiscal }}</td><td>{{ c.creado[:16] }}</td></tr>
+    {% else %}
+    <tr><td colspan="6">Aun no hay casos. Registra el primero.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
