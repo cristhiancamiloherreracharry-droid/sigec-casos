@@ -9,7 +9,7 @@ Una entidad pública de investigación judicial migra su sistema de gestión de 
 | Aplicación | Python 3 + Flask, servida con gunicorn + nginx |
 | Cómputo | Azure Virtual Machine (B1s, Ubuntu) |
 | Base de datos | Azure SQL Database (serverless) – SQLite como respaldo local |
-| Despliegue | GitHub Actions → VM por SSH |
+| Despliegue | `deploy/desplegar_azure.sh` desde Codespaces (Azure CLI + Run Command, sin SSH) |
 
 ## Ejecutar en Codespaces
 1. *Code → Codespaces → Create codespace on main* (el devcontainer instala Python, el driver ODBC 18 y Azure CLI).
@@ -19,3 +19,9 @@ Una entidad pública de investigación judicial migra su sistema de gestión de 
 
 ## Endpoints
 - `/` listado de casos · `/casos/nuevo` registro · `/api/casos` JSON · `/health` estado de la app y la BD
+
+## Desplegar en Azure desde Codespaces
+```bash
+az login --use-device-code
+bash deploy/desplegar_azure.sh
+```
